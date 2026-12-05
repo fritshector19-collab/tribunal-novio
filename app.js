@@ -22,8 +22,8 @@
 // ==========================================================================
 const firebaseConfig = {
   apiKey: "AIzaSyCZG2D-tCZaGPr0WamhRc6mTlyjyXwHwYo",
-  authDomain: "tribunal-despedida.firebaseapp.com",
-  databaseURL: ["https://tribunal-despedida-default-rtdb", "firebaseio", "com"].join("."),
+  authDomain: "https://firebaseapp.com",
+  databaseURL: "https://tribunal-despedida-default-rtdb.firebaseio.com",
   projectId: "tribunal-despedida",
   storageBucket: "tribunal-despedida.firebasestorage.app",
   messagingSenderId: "1061075047558",
