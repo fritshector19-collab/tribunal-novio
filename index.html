@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="oscuro">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport-fit=cover: respeta el notch; sin zoom accidental en celulares -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+  <title>El Tribunal del Novio | Edición Cabaret VIP</title>
+  <meta name="description" content="Juego de despedida de soltero: la Tablet es el estrado del Juez y los celulares son los controles.">
+  <meta name="theme-color" content="#141214">
+
+  <!-- PWA -->
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Tribunal">
+
+  <!-- Tipografía: Plus Jakarta Sans (texto) + Playfair Display (títulos estilo cabaret) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
+
+  <!-- Librerías vía CDN (versiones fijas) -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+  <!-- App (módulo ES: importa Firebase v10 modular desde gstatic) -->
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <!-- Barra fija de poderes del Juez (solo Tablet) -->
+  <nav id="barra-juez" class="barra-juez" aria-label="Poderes del Juez"></nav>
+
+  <!-- Aviso de conexión -->
+  <div id="banner-conexion" class="banner-conexion" role="status" aria-live="polite"></div>
+
+  <!-- Contenido principal (lo pinta app.js) -->
+  <main id="app" class="app">
+    <section class="pantalla"><div class="centro"><div class="spinner"></div><p class="tenue">Cargando…</p></div></section>
+  </main>
+
+  <!-- Capa de bloqueo: Desacato / Silencio / Receso / Trago por lento -->
+  <div id="corte" class="corte" aria-live="assertive"></div>
+
+  <!-- Modal genérico -->
+  <div id="modal" class="modal"></div>
+
+  <!-- Notificaciones -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <noscript>Esta app necesita JavaScript activado.</noscript>
+</body>
+</html>
