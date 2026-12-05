@@ -5,7 +5,7 @@
    - Firebase (Realtime Database / Auth): NUNCA se cachea, siempre red.
    Sube VERSION cada vez que publiques cambios para limpiar cachés viejas.
    ========================================================================== */
-const VERSION = 'tribunal-v1.0.0';
+const VERSION = 'tribunal-v1.0.1';
 const CACHE_APP = `${VERSION}-app`;
 const CACHE_CDN = `${VERSION}-cdn`;
 
