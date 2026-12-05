@@ -21,15 +21,14 @@
 //    IMPORTANTE: databaseURL es obligatorio (Realtime Database).
 // ==========================================================================
 const firebaseConfig = {
-  apiKey: 'PEGA_AQUI_TU_API_KEY',
-  authDomain: 'TU-PROYECTO.firebaseapp.com',
-  databaseURL: 'https://TU-PROYECTO-default-rtdb.firebaseio.com',
-  projectId: 'TU-PROYECTO',
-  storageBucket: 'TU-PROYECTO.appspot.com',
-  messagingSenderId: '000000000000',
-  appId: '1:000000000000:web:0000000000000000',
+  apiKey: "AIzaSyCZG2D-tCZaGPr0WamhRc6mTlyjyXwHwYo",
+  authDomain: "https://firebaseapp.com",
+  databaseURL: "https://firebaseio.com",
+  projectId: "tribunal-despedida",
+  storageBucket: "tribunal-despedida.firebasestorage.app",
+  messagingSenderId: "1061075047558",
+  appId: "1:1061075047558:web:7af865e831bc3043f7ad07"
 };
-
 // ==========================================================================
 // 2. SDK DE FIREBASE v10 (modular, vía CDN)
 // ==========================================================================
