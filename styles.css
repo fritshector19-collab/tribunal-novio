@@ -1,0 +1,550 @@
+/* ==========================================================================
+   EL TRIBUNAL DEL NOVIO · styles.css
+   Edición Cabaret VIP: base neutra cálida (descanso visual) con un toque de
+   terciopelo, acentos dorado/ámbar (Juez) y rojo terracota (castigo). Sin neón.
+   ========================================================================== */
+
+/* ---------- 1. Tokens de diseño ---------- */
+:root,
+[data-tema="oscuro"] {
+  /* Terciopelo Nocturno: pizarra suave con un leve matiz vino */
+  --fondo: #141214;
+  --superficie: #231E22;
+  --superficie-2: #3A3238;
+  --terciopelo: #4A1D2A;
+  --borde: rgba(250, 250, 250, 0.08);
+  --texto: #FAFAFA;
+  --texto-tenue: #A1A1AA;
+  --ambar: #D97706;
+  --ambar-claro: #F59E0B;
+  --ambar-suave: rgba(217, 119, 6, 0.14);
+  --terracota: #DC2626;
+  --terracota-suave: rgba(220, 38, 38, 0.14);
+  --verde: #16A34A;
+  --sombra: 0 10px 30px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.25);
+  --sombra-suave: 0 4px 14px rgba(0, 0, 0, 0.25);
+  --radio: 16px;
+  --radio-sm: 12px;
+  --fuente: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fuente-cabaret: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --barra-alto: 0px;
+  color-scheme: dark;
+}
+
+[data-tema="claro"] {
+  /* Champagne Claro: arena/piedra con calidez champagne */
+  --fondo: #F7F1E6;
+  --superficie: #EDE3D2;
+  --superficie-2: #DDD0BA;
+  --terciopelo: #7F1D1D;
+  --borde: rgba(28, 25, 23, 0.08);
+  --texto: #1C1917;
+  --texto-tenue: #57534E;
+  --ambar-suave: rgba(217, 119, 6, 0.16);
+  --terracota-suave: rgba(220, 38, 38, 0.12);
+  --sombra: 0 10px 30px rgba(28, 25, 23, 0.12), 0 2px 6px rgba(28, 25, 23, 0.08);
+  --sombra-suave: 0 4px 14px rgba(28, 25, 23, 0.1);
+  color-scheme: light;
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--fuente);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+body { transition: background-color 0.3s ease, color 0.3s ease; }
+
+h1, h2, h3 { margin: 0 0 0.4em; line-height: 1.2; letter-spacing: -0.01em; }
+h1 { font-size: clamp(1.7rem, 5vw, 2.6rem); font-weight: 800; }
+h2 { font-size: clamp(1.25rem, 3.6vw, 1.8rem); font-weight: 700; }
+h3 { font-size: 1.05rem; font-weight: 700; }
+p { margin: 0.3em 0; line-height: 1.5; }
+code { background: var(--superficie-2); padding: 0.1em 0.4em; border-radius: 6px; }
+button { font-family: inherit; }
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: calc(var(--barra-alto) + env(safe-area-inset-top) + 16px) 16px calc(32px + env(safe-area-inset-bottom));
+}
+.pantalla { display: flex; flex-direction: column; gap: 16px; }
+.entrar { animation: entrar 0.35s cubic-bezier(.2, .8, .2, 1); }
+@keyframes entrar { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+.centro { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.pila { display: flex; flex-direction: column; gap: 12px; }
+.fila { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.envolver { flex-wrap: wrap; justify-content: flex-start; }
+.tenue { color: var(--texto-tenue); }
+.acento { color: var(--ambar); }
+.grande { font-size: 1.2rem; }
+.subtitulo { margin: 8px 0 0; color: var(--texto-tenue); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.08em; }
+.etiqueta { display: inline-block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ambar); font-weight: 700; }
+.icono-xl { font-size: 3.2rem; line-height: 1; }
+.aviso { background: var(--ambar-suave); border: 1px solid rgba(217, 119, 6, 0.35); padding: 10px 14px; border-radius: var(--radio-sm); }
+
+/* ---------- 3. Tarjetas ---------- */
+.tarjeta {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 20px;
+  box-shadow: var(--sombra-suave);
+}
+.pregunta-tarjeta { border-left: 4px solid var(--ambar); }
+.pregunta-tarjeta h1, .pregunta-tarjeta h2 { margin-top: 6px; }
+.pregunta-tarjeta.mini { padding: 14px 18px; }
+.pregunta-tarjeta.mini h2, .pregunta-tarjeta.mini h3 { margin: 0; }
+
+/* ---------- 4. Botones (grandes y táctiles) ---------- */
+.btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: var(--radio);
+  padding: 14px 20px;
+  min-height: 52px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--texto);
+  background: var(--superficie-2);
+  box-shadow: var(--sombra-suave);
+  transition: transform 0.12s ease, box-shadow 0.2s ease, background-color 0.2s ease, opacity 0.2s;
+  touch-action: manipulation;
+}
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn small { font-weight: 500; opacity: 0.8; }
+.btn-primario { background: var(--ambar); color: #FFFBEB; }
+.btn-primario:hover { background: var(--ambar-claro); }
+.btn-secundario { background: var(--superficie); border-color: rgba(217, 119, 6, 0.4); }
+.btn-peligro { background: var(--terracota); color: #FEF2F2; }
+.btn-fantasma { background: transparent; box-shadow: none; color: var(--texto-tenue); }
+.btn-xl { min-height: 76px; font-size: 1.2rem; line-height: 1.25; }
+.btn-gigante { min-height: 110px; font-size: clamp(1.4rem, 3.5vw, 2.2rem); padding: 20px 40px; width: min(100%, 640px); }
+.btn.pequeno { min-height: 40px; padding: 8px 14px; font-size: 0.9rem; }
+.btn-rayo {
+  background: linear-gradient(135deg, #F59E0B, #D97706 60%, #B45309);
+  color: #1C1917;
+  animation: rayo 1.2s ease-in-out infinite;
+}
+@keyframes rayo { 0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.6); } 50% { box-shadow: 0 0 0 14px rgba(245, 158, 11, 0); } }
+
+.mini-btn {
+  border: 1px solid var(--borde);
+  background: var(--superficie-2);
+  color: var(--texto);
+  border-radius: 10px;
+  min-width: 40px; height: 40px;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+.mini-btn.activo { background: var(--ambar); border-color: var(--ambar); }
+
+/* ---------- 5. Formularios ---------- */
+.campo { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+.campo > span { font-size: 0.85rem; color: var(--texto-tenue); }
+input, textarea {
+  font: inherit;
+  font-size: 1.1rem;
+  color: var(--texto);
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-sm);
+  padding: 14px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input:focus, textarea:focus { border-color: var(--ambar); box-shadow: 0 0 0 3px var(--ambar-suave); }
+#in-pin { font-size: 2rem; letter-spacing: 0.4em; text-align: center; font-weight: 800; }
+textarea { resize: vertical; min-height: 90px; }
+
+.segmentado { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.seg {
+  border: 1px solid var(--borde); background: var(--fondo); color: var(--texto);
+  border-radius: var(--radio-sm); padding: 10px 6px; font-weight: 600; font-size: 0.8rem; cursor: pointer; min-height: 64px;
+}
+.seg.activo { border-color: var(--ambar); background: var(--ambar-suave); }
+
+/* ---------- 6. Opciones / votación ---------- */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid-escala { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.grid-nombres { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+.opcion {
+  border: 2px solid var(--borde); background: var(--superficie); color: var(--texto);
+  border-radius: var(--radio-sm); padding: 14px 8px; min-height: 56px;
+  font-size: 1.05rem; font-weight: 700; cursor: pointer; transition: transform 0.12s, border-color 0.2s, background 0.2s;
+}
+.opcion:active { transform: scale(0.95); }
+.opcion.elegida { border-color: var(--ambar); background: var(--ambar-suave); }
+.opcion.grande { min-height: 74px; font-size: 1.35rem; }
+.voto-ok { border-color: rgba(22, 163, 74, 0.4); }
+
+.grid-ab { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.opcion-ab {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
+  background: var(--superficie); border: 2px solid var(--borde); border-radius: var(--radio);
+  padding: 18px 12px; color: var(--texto); font-size: 1.2rem; font-weight: 700; cursor: pointer;
+  box-shadow: var(--sombra-suave); transition: transform 0.12s, border-color 0.2s;
+}
+button.opcion-ab:hover { border-color: var(--ambar); }
+button.opcion-ab:active { transform: scale(0.96); }
+.opcion-ab .letra {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--ambar); color: #FFFBEB; font-weight: 800;
+}
+.opcion-ab small { color: var(--texto-tenue); font-weight: 600; font-size: 0.8rem; }
+.opciones-tablet { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+/* ---------- 7. Chips, insignias, listas ---------- */
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+  background: var(--superficie-2); font-size: 0.85rem; font-weight: 600; border: 1px solid var(--borde);
+}
+.chip-oro { background: var(--ambar-suave); color: var(--ambar); border-color: rgba(217, 119, 6, 0.4); }
+.chip-peligro { background: var(--terracota-suave); border-color: rgba(220, 38, 38, 0.4); }
+.chip.offline { opacity: 0.6; }
+.insignia { font-size: 0.75rem; padding: 3px 9px; border-radius: 999px; background: var(--ambar); color: #FFFBEB; font-weight: 700; }
+.insignia-novio { font-weight: 800; color: var(--ambar); font-size: 1.1rem; }
+
+.cabecera-jugador { display: flex; justify-content: space-between; gap: 8px; }
+.cabecera-ronda { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.roles-publicos { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+.lista-jugadores { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.lista-jugadores.columnas { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); width: 100%; text-align: left; }
+.jugador {
+  display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+  background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio-sm);
+  animation: entrar 0.3s ease;
+}
+.lista-jugadores.grande .jugador { padding: 12px 16px; font-size: 1.1rem; }
+.jugador .nombre { flex: 1; font-weight: 600; }
+.jugador.offline { opacity: 0.5; }
+.acciones-jugador { display: flex; gap: 6px; }
+.punto { width: 10px; height: 10px; border-radius: 50%; background: var(--texto-tenue); flex: none; }
+.punto.on { background: var(--verde); box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2); }
+
+.lista-simple { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.lista-sugerencias { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.sugerencia {
+  text-align: left; padding: 12px 14px; border-radius: var(--radio-sm); border: 1px solid var(--borde);
+  background: var(--fondo); color: var(--texto); font-size: 0.95rem; cursor: pointer;
+}
+.sugerencia:active { background: var(--ambar-suave); }
+.pasos { text-align: left; line-height: 1.7; }
+
+.tabla-tragos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; counter-reset: t; }
+.tabla-tragos li { counter-increment: t; display: flex; justify-content: space-between; padding: 10px 14px; background: var(--superficie); border-radius: var(--radio-sm); }
+.tabla-tragos li::before { content: counter(t) "."; color: var(--texto-tenue); margin-right: 8px; }
+.tabla-tragos li span { flex: 1; }
+
+/* ---------- 8. Inicio ---------- */
+.hero { text-align: center; padding: 28px 0 8px; }
+.hero.compacto { padding: 8px 0 0; }
+.hero h1 { font-size: clamp(2.2rem, 8vw, 3.6rem); }
+.logo-escudo {
+  width: 96px; height: 96px; margin: 0 auto 16px; display: grid; place-items: center; font-size: 3rem;
+  border-radius: 28px; background: var(--superficie); box-shadow: var(--sombra); border: 1px solid rgba(217, 119, 6, 0.35);
+}
+
+/* ---------- 9. Tablet: lobby, QR, reloj ---------- */
+.tablet-grid { display: grid; grid-template-columns: minmax(300px, 1fr) 1.2fr; gap: 20px; align-items: start; }
+@media (max-width: 760px) { .tablet-grid { grid-template-columns: 1fr; } }
+.qr-caja { background: #FAFAFA; padding: 14px; border-radius: var(--radio); display: inline-grid; place-items: center; margin: 10px auto; box-shadow: var(--sombra); }
+.qr-caja img, .qr-caja canvas { display: block; max-width: 100%; height: auto; }
+.pin-gigante { font-size: clamp(3rem, 9vw, 5rem); font-weight: 800; letter-spacing: 0.25em; color: var(--ambar); padding-left: 0.25em; }
+.url { word-break: break-all; font-size: 0.85rem; }
+
+.reloj-tarjeta { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; }
+.reloj { font-variant-numeric: tabular-nums; font-weight: 800; font-size: 1.8rem; color: var(--ambar); }
+.reloj.gigante { font-size: clamp(5rem, 18vw, 10rem); line-height: 1; }
+.reloj.urgente { color: var(--terracota); animation: latido 1s ease-in-out infinite; }
+
+.kpis { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.kpi { background: var(--superficie); border-radius: var(--radio); padding: 14px 24px; display: flex; flex-direction: column; align-items: center; min-width: 150px; box-shadow: var(--sombra-suave); }
+.kpi b { font-size: 2.4rem; color: var(--ambar); }
+
+.monitor-cab { display: flex; justify-content: space-between; align-items: center; }
+.monitor { display: flex; flex-direction: column; gap: 12px; }
+.botonera-control { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 760px) { .botonera-control { grid-template-columns: 1fr; } }
+.botonera-control .btn { min-height: 120px; }
+
+/* Recuadro privado del Juez (difuminado hasta tocarlo) */
+.caja-privada {
+  border: 2px dashed rgba(217, 119, 6, 0.6); border-radius: var(--radio); padding: 16px 20px;
+  background: var(--ambar-suave); cursor: pointer; user-select: none;
+}
+.caja-privada .contenido-privado { filter: blur(12px); transition: filter 0.3s ease; font-size: 1.3rem; }
+.caja-privada.revelada .contenido-privado { filter: none; }
+
+.progreso-inter { display: flex; flex-direction: column; gap: 4px; font-weight: 600; letter-spacing: 0.05em; }
+
+/* ---------- 10. Barra fija de poderes del Juez ---------- */
+.barra-juez {
+  position: fixed; inset: 0 0 auto 0; z-index: 40;
+  display: none; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: calc(env(safe-area-inset-top) + 10px) 16px 10px;
+  background: color-mix(in srgb, var(--fondo) 88%, transparent);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--borde);
+}
+body.con-barra .barra-juez { display: flex; }
+.barra-marca { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; }
+.barra-poderes { display: flex; gap: 8px; flex: 1; justify-content: flex-end; flex-wrap: wrap; }
+.poder {
+  border: 1px solid rgba(217, 119, 6, 0.45); background: var(--superficie); color: var(--texto);
+  border-radius: var(--radio-sm); padding: 10px 14px; min-height: 52px; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+  transition: transform 0.12s, background 0.2s;
+}
+.poder:active { transform: scale(0.96); }
+.poder:disabled { opacity: 0.5; }
+.poder.activo { background: var(--terracota); border-color: var(--terracota); color: #FEF2F2; animation: latido 1.2s ease-in-out infinite; }
+.barra-estado { width: 100%; text-align: center; font-weight: 700; color: var(--terracota); padding-top: 4px; }
+
+/* ---------- 11. Capa de bloqueo (Desacato, Silencio, Receso, Lentos) ---------- */
+.corte {
+  position: fixed; inset: 0; z-index: 60; display: none; place-items: center; padding: 24px;
+  background: rgba(24, 24, 27, 0.92); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.corte.visible { display: grid; animation: entrar 0.25s ease; }
+.corte-caja {
+  text-align: center; max-width: 520px; color: #FAFAFA; padding: 28px; border-radius: 24px;
+  background: #27272A; border: 2px solid var(--ambar); box-shadow: 0 0 60px rgba(217, 119, 6, 0.25);
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+}
+.corte-caja.tipo-desacato, .corte-caja.tipo-receso { border-color: var(--terracota); animation: sirena 1.6s ease-in-out infinite; }
+.corte-caja.tipo-desacato { background: #3B1717; }
+.corte-caja.soy-yo { background: #7F1D1D; }
+.corte-caja .reloj { color: #FAFAFA; }
+
+/* Parpadeo suave tipo sirena (bordes de toda la pantalla) */
+body.sirena::after {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 55;
+  animation: sirena-pantalla 1.6s ease-in-out infinite;
+}
+@keyframes sirena { 0%, 100% { box-shadow: 0 0 30px rgba(220, 38, 38, 0.35); } 50% { box-shadow: 0 0 70px rgba(217, 119, 6, 0.45); } }
+@keyframes sirena-pantalla {
+  0%, 100% { box-shadow: inset 0 0 0 0 rgba(220, 38, 38, 0); }
+  25% { box-shadow: inset 0 0 80px 10px rgba(220, 38, 38, 0.35); }
+  75% { box-shadow: inset 0 0 80px 10px rgba(217, 119, 6, 0.3); }
+}
+
+/* ---------- 12. Mazo del Juez ---------- */
+.mazo { position: relative; width: 120px; height: 100px; margin: 0 auto; }
+.mazo-cabeza {
+  position: absolute; right: 18px; top: 0; font-size: 4rem; line-height: 1;
+  transform-origin: 85% 85%; transform: rotate(-35deg);
+}
+.mazo-base { position: absolute; left: 10px; right: 10px; bottom: 6px; height: 14px; border-radius: 6px; background: linear-gradient(#92400E, #78350F); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35); }
+.mazo.golpe .mazo-cabeza { animation: golpe 0.9s cubic-bezier(.5, 0, .5, 1) 2 both; }
+.mazo.golpe.infinito .mazo-cabeza { animation-iteration-count: infinite; animation-duration: 1.4s; }
+.mazo.golpe .mazo-base { animation: temblor 0.9s ease 2 both; }
+.mazo.golpe.infinito .mazo-base { animation-iteration-count: infinite; animation-duration: 1.4s; }
+@keyframes golpe {
+  0% { transform: rotate(-35deg); }
+  45% { transform: rotate(-55deg); }
+  62% { transform: rotate(18deg); }
+  70% { transform: rotate(10deg); }
+  100% { transform: rotate(-35deg); }
+}
+@keyframes temblor { 0%, 60% { transform: none; } 64% { transform: translateY(3px) scaleX(1.04); } 72% { transform: none; } }
+
+/* ---------- 13. Carta de rol con giro 3D ---------- */
+.carta-rol { perspective: 1200px; width: min(100%, 380px); height: 440px; margin: 0 auto; cursor: pointer; }
+.carta-interior { position: relative; width: 100%; height: 100%; transition: transform 0.8s cubic-bezier(.3, .9, .3, 1.1); transform-style: preserve-3d; }
+.carta-rol.volteada .carta-interior { transform: rotateY(180deg); }
+.carta-cara {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border-radius: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  padding: 24px; text-align: center; box-shadow: var(--sombra);
+}
+.carta-dorso {
+  background: repeating-linear-gradient(45deg, var(--superficie), var(--superficie) 14px, var(--superficie-2) 14px, var(--superficie-2) 28px);
+  border: 2px solid rgba(217, 119, 6, 0.5);
+}
+.carta-dorso p { font-weight: 800; font-size: 1.2rem; }
+.carta-frente { background: var(--superficie); border: 2px solid var(--ambar); transform: rotateY(180deg); }
+.rol-juez .carta-frente { background: linear-gradient(160deg, #78350F, #27272A 70%); color: #FAFAFA; }
+.rol-acusador .carta-frente { border-color: var(--terracota); }
+.icono-rol { font-size: 5rem; line-height: 1; }
+.objetivo { font-size: 1.15rem; font-weight: 600; }
+.texto-rol-juez { font-weight: 800; font-size: 1.2rem; color: #FCD34D; }
+.espera { margin-top: 6px; }
+
+/* ---------- 14. Señuelo, testigo, marcas ---------- */
+.senuelo-carta {
+  background: linear-gradient(160deg, var(--superficie-2), var(--superficie));
+  border: 2px solid var(--ambar); border-radius: 24px; padding: 22px; text-align: center;
+  display: flex; flex-direction: column; gap: 10px; align-items: center; animation: aparecer 0.5s cubic-bezier(.2, 1.4, .4, 1);
+}
+@keyframes aparecer { from { transform: scale(0.7); opacity: 0; } to { transform: none; opacity: 1; } }
+.testigo { border: 2px solid var(--ambar); }
+.marcas { display: flex; gap: 12px; justify-content: center; }
+.marca {
+  width: 84px; height: 84px; border-radius: 20px; font-size: 1.5rem; font-weight: 800;
+  border: 2px solid var(--ambar); background: var(--superficie); color: var(--texto); cursor: pointer;
+  transition: transform 0.15s, background 0.2s;
+}
+.marca:active { transform: scale(0.92); }
+.marca.hecha { background: var(--ambar); color: #FFFBEB; }
+.marca:disabled:not(.hecha) { opacity: 0.55; cursor: default; }
+
+/* ---------- 15. Sentencia ---------- */
+.sentencia {
+  text-align: center; padding: 28px 20px; border-radius: 24px; background: var(--superficie);
+  border: 2px solid var(--ambar); box-shadow: var(--sombra); display: flex; flex-direction: column; gap: 10px; align-items: center;
+  animation: aparecer 0.6s cubic-bezier(.2, 1.4, .4, 1);
+}
+.sentencia.culpable { border-color: var(--terracota); }
+.sentencia.ninguna { border-color: var(--ambar-claro); }
+.sentencia.me-toca { background: linear-gradient(160deg, #7F1D1D, var(--superficie) 80%); color: #FAFAFA; }
+.texto-sentencia { font-size: clamp(1.4rem, 4.5vw, 2.6rem); }
+.me-toca-texto { font-size: 1.6rem; font-weight: 800; color: #FCA5A5; animation: latido 0.9s ease-in-out infinite; }
+.revela { font-size: 1.1rem; }
+.bebedores { font-size: 1.3rem; font-weight: 700; color: var(--terracota); }
+
+/* ---------- 16. Modal, toast, banner ---------- */
+.modal {
+  position: fixed; inset: 0; z-index: 80; display: none; place-items: center; padding: 16px;
+  background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+}
+.modal.visible { display: grid; animation: entrar 0.2s ease; }
+.modal-caja {
+  width: min(100%, 560px); max-height: 86vh; overflow: auto; background: var(--superficie); border-radius: 20px;
+  padding: 22px; box-shadow: var(--sombra); border: 1px solid var(--borde);
+}
+.modal-cuerpo { margin: 8px 0 16px; }
+.modal-botones { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 20px); transform: translate(-50%, 140%);
+  z-index: 90; background: var(--superficie-2); color: var(--texto); padding: 12px 18px; border-radius: 14px;
+  box-shadow: var(--sombra); font-weight: 600; max-width: calc(100% - 32px); text-align: center;
+  opacity: 0; visibility: hidden; transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s;
+}
+.toast.visible { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
+.toast.error { background: var(--terracota); color: #FEF2F2; }
+
+.banner-conexion {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; text-align: center; padding: 10px;
+  background: var(--terracota); color: #FEF2F2; font-weight: 700; transform: translateY(100%); transition: transform 0.3s;
+}
+.banner-conexion.visible { transform: none; }
+
+/* ---------- 17. Utilidades de animación ---------- */
+.spinner { width: 42px; height: 42px; border-radius: 50%; border: 4px solid var(--superficie-2); border-top-color: var(--ambar); animation: girar 0.9s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+.latido { animation: latido 1.6s ease-in-out infinite; }
+.latido-suave { animation: latido 2.4s ease-in-out infinite; }
+@keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.giro { animation: dado 1.2s ease-in-out infinite; }
+@keyframes dado { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-18deg); } 75% { transform: rotate(18deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* Tablet en horizontal: más aire */
+@media (min-width: 900px) {
+  .app { padding-left: 32px; padding-right: 32px; }
+  .opcion-ab { font-size: 1.6rem; padding: 26px; }
+}
+
+
+/* ==========================================================================
+   18. EDICIÓN CABARET VIP
+   ========================================================================== */
+body {
+  background-image:
+    radial-gradient(ellipse at top, color-mix(in srgb, var(--terciopelo) 35%, transparent), transparent 60%),
+    radial-gradient(ellipse at bottom, color-mix(in srgb, var(--ambar) 8%, transparent), transparent 55%);
+  background-attachment: fixed;
+}
+.titulo-cabaret { font-family: var(--fuente-cabaret); font-style: italic; font-weight: 900; letter-spacing: 0; }
+.sin-margen { margin: 0; }
+.ceja { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ambar); margin: 0; }
+.sello-edicion {
+  display: inline-block; margin: 0 auto 6px; padding: 4px 14px; border: 1.5px solid var(--ambar); border-radius: 999px;
+  color: var(--ambar); font-weight: 800; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; transform: rotate(-2deg);
+}
+.hero.tarjeta { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 32px 22px; margin-top: 12px; }
+.pila.ancho { width: min(100%, 460px); margin-top: 10px; }
+.emblema { display: flex; align-items: center; gap: 10px; font-size: 2.8rem; }
+.destello { font-size: 1.4rem; animation: destello 1.8s ease-in-out infinite; }
+.destello:last-child { animation-delay: 0.9s; }
+@keyframes destello { 0%, 100% { opacity: 0.3; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.15); } }
+
+/* Marquesina de focos (borde de bombillas que parpadean suavemente) */
+.marquesina { position: relative; border: 2px solid color-mix(in srgb, var(--ambar) 55%, transparent); }
+.marquesina::before {
+  content: ''; position: absolute; inset: 7px; border-radius: calc(var(--radio) - 4px); pointer-events: none;
+  border: 3px dotted color-mix(in srgb, var(--ambar-claro) 70%, transparent);
+  animation: focos 1.4s steps(2, jump-none) infinite;
+}
+@keyframes focos { 0% { opacity: 0.45; } 100% { opacity: 1; } }
+
+.anillo-pulso {
+  width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center; font-size: 2.6rem;
+  background: var(--ambar-suave); position: relative;
+}
+.anillo-pulso::after {
+  content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--ambar);
+  animation: anillo 1.8s ease-out infinite;
+}
+@keyframes anillo { from { transform: scale(1); opacity: 0.8; } to { transform: scale(1.6); opacity: 0; } }
+
+.insignia-novio {
+  background: linear-gradient(135deg, var(--ambar-suave), transparent); border: 1px solid var(--ambar);
+  padding: 10px 14px; border-radius: var(--radio-sm);
+}
+
+/* Sobre confidencial con sello de lacre */
+.carta-dorso {
+  background:
+    linear-gradient(155deg, transparent 49.5%, color-mix(in srgb, var(--ambar) 30%, transparent) 50%, transparent 50.5%),
+    linear-gradient(25deg, transparent 49.5%, color-mix(in srgb, var(--ambar) 30%, transparent) 50%, transparent 50.5%),
+    linear-gradient(160deg, var(--terciopelo), var(--superficie) 75%);
+}
+.sello-lacre {
+  width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; font-size: 2.6rem;
+  background: radial-gradient(circle at 35% 30%, #B91C1C, #7F1D1D 70%);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), inset 0 -4px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* Barra VIP */
+.marca-vip { font-size: 1.15rem; color: var(--ambar); }
+
+/* Telón y sello de "Orden de la Corte" en la capa de bloqueo */
+.corte { background: rgba(20, 18, 20, 0.94); }
+.telon {
+  position: fixed; left: 0; right: 0; top: 0; height: 90px; pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, #5B1A26 0 22px, #4A1D2A 22px 44px);
+  border-bottom: 4px solid var(--ambar);
+  border-radius: 0 0 50% 50% / 0 0 34px 34px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  animation: telon 0.6s cubic-bezier(.2, .9, .3, 1);
+}
+@keyframes telon { from { transform: translateY(-100%); } to { transform: none; } }
+.sello-orden {
+  font-weight: 900; letter-spacing: 0.2em; font-size: 0.8rem; text-transform: uppercase;
+  color: var(--terracota); border: 2px solid var(--terracota); padding: 4px 12px; border-radius: 6px;
+  transform: rotate(-4deg); animation: sellar 0.5s cubic-bezier(.3, 1.6, .5, 1);
+}
+@keyframes sellar { from { transform: rotate(-4deg) scale(2.2); opacity: 0; } to { transform: rotate(-4deg) scale(1); opacity: 1; } }
+.corte-caja h1 { font-family: var(--fuente-cabaret); font-style: italic; }
+.texto-sentencia { font-family: var(--fuente-cabaret); font-style: italic; }
+.pregunta-tarjeta h1, .pregunta-tarjeta h2 { font-family: var(--fuente-cabaret); }

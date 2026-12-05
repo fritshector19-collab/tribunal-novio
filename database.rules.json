@@ -1,0 +1,172 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "salas": {
+      ".read": false,
+      ".write": false,
+      "$pin": {
+        ".read": "auth != null && data.child('meta/hostUid').val() === auth.uid",
+        ".write": "auth != null && $pin.matches(/^[0-9]{4}$/) && (data.child('meta/hostUid').val() === auth.uid || ((!data.child('meta').exists() || data.child('meta/expira').val() < now) && newData.child('meta/hostUid').val() === auth.uid && newData.child('meta/activa').val() === true))",
+        "meta": {
+          ".read": "auth != null && data.child('activa').val() === true && data.child('expira').val() > now",
+          ".validate": "newData.hasChildren(['hostUid', 'activa', 'expira', 'fase'])",
+          "hostUid": {
+            ".validate": "newData.isString() && newData.val() === auth.uid"
+          },
+          "activa": {
+            ".validate": "newData.isBoolean()"
+          },
+          "expira": {
+            ".validate": "newData.isNumber() && newData.val() <= now + 86400000"
+          },
+          "fase": {
+            ".validate": "newData.isString() && newData.val().matches(/^(lobby|fabrica|control|ronda)$/)"
+          },
+          "novioId": {
+            ".validate": "newData.isString()"
+          },
+          "rondaNum": {
+            ".validate": "newData.isNumber()"
+          },
+          "creada": {
+            ".validate": "newData.isNumber()"
+          },
+          "hostConexiones": {
+            "$cid": {
+              ".validate": "newData.isBoolean()"
+            }
+          },
+          "$otro": {
+            ".validate": false
+          }
+        },
+        "jugadores": {
+          ".read": "auth != null && root.child('salas/' + $pin).child('meta/activa').val() === true && root.child('salas/' + $pin).child('meta/expira').val() > now",
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('salas/' + $pin).child('meta/activa').val() === true && root.child('salas/' + $pin).child('meta/expira').val() > now",
+            ".validate": "newData.hasChildren(['nombre'])",
+            "nombre": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 20"
+            },
+            "unido": {
+              ".validate": "newData.isNumber()"
+            },
+            "ultimaVez": {
+              ".validate": "newData.isNumber()"
+            },
+            "conexiones": {
+              "$cid": {
+                ".validate": "newData.isBoolean()"
+              }
+            },
+            "$otro": {
+              ".validate": false
+            }
+          }
+        },
+        "preguntas": {
+          "$qid": {
+            ".write": "auth != null && !data.exists() && newData.child('autorId').val() === auth.uid && root.child('salas/' + $pin).child('jugadores/' + auth.uid + '/nombre').exists() && root.child('salas/' + $pin).child('fabrica/abierta').val() === true && now < root.child('salas/' + $pin).child('fabrica/finTs').val() + 15000 && root.child('salas/' + $pin).child('meta/activa').val() === true && root.child('salas/' + $pin).child('meta/expira').val() > now",
+            ".validate": "newData.hasChildren(['texto', 'tipo', 'respuestaCorrecta', 'autorId', 'autorNombre', 'usada'])",
+            "texto": {
+              ".validate": "newData.isString() && newData.val().length >= 5 && newData.val().length <= 200"
+            },
+            "tipo": {
+              ".validate": "newData.isString() && newData.val().matches(/^(sino|quien|escala)$/)"
+            },
+            "respuestaCorrecta": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+            },
+            "autorId": {
+              ".validate": "newData.isString()"
+            },
+            "autorNombre": {
+              ".validate": "newData.isString() && newData.val().length <= 20"
+            },
+            "usada": {
+              ".validate": "newData.isBoolean() && (newData.val() === false || root.child('salas/' + $pin).child('meta/hostUid').val() === auth.uid)"
+            },
+            "creada": {
+              ".validate": "newData.isNumber()"
+            },
+            "$otro": {
+              ".validate": false
+            }
+          }
+        },
+        "votos": {
+          ".read": "auth != null && root.child('salas/' + $pin).child('meta/activa').val() === true && root.child('salas/' + $pin).child('meta/expira').val() > now",
+          "$rid": {
+            "$uid": {
+              ".write": "auth != null && auth.uid === $uid && !data.exists() && root.child('salas/' + $pin).child('ronda').child('id').val() === $rid && root.child('salas/' + $pin).child('ronda').child('fase').val() === 'votacion' && root.child('salas/' + $pin).child('ronda').child('votantes/' + $uid).val() === true && root.child('salas/' + $pin).child('meta/activa').val() === true && root.child('salas/' + $pin).child('meta/expira').val() > now",
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+            }
+          }
+        },
+        "acciones": {
+          ".read": "auth != null && root.child('salas/' + $pin).child('meta/activa').val() === true && root.child('salas/' + $pin).child('meta/expira').val() > now",
+          "$rid": {
+            "acusador": {
+              "testigoId": {
+                ".write": "auth != null && root.child('salas/' + $pin).child('ronda').child('roles/acusador').val() === auth.uid && root.child('salas/' + $pin).child('ronda').child('id').val() === $rid && root.child('salas/' + $pin).child('ronda').child('fase').val() === 'deliberacion' && !data.exists() && !data.parent().child('eleccion').exists() && root.child('salas/' + $pin).child('meta/activa').val() === true && root.child('salas/' + $pin).child('meta/expira').val() > now",
+                ".validate": "newData.isString() && root.child('salas/' + $pin).child('ronda').child('candidatosTestigo/' + newData.val()).val() === true"
+              },
+              "eleccion": {
+                ".write": "auth != null && root.child('salas/' + $pin).child('ronda').child('roles/acusador').val() === auth.uid && root.child('salas/' + $pin).child('ronda').child('id').val() === $rid && !data.exists() && root.child('salas/' + $pin).child('meta/activa').val() === true && root.child('salas/' + $pin).child('meta/expira').val() > now && ((root.child('salas/' + $pin).child('ronda').child('fase').val() === 'deliberacion' && !data.parent().child('testigoId').exists()) || (root.child('salas/' + $pin).child('ronda').child('fase').val() === 'interrogatorio' && root.child('salas/' + $pin).child('acciones/' + $rid).child('defensor/marcas/1').exists() && root.child('salas/' + $pin).child('acciones/' + $rid).child('defensor/marcas/2').exists() && root.child('salas/' + $pin).child('acciones/' + $rid).child('defensor/marcas/3').exists() && root.child('salas/' + $pin).child('acciones/' + $rid).child('acusador/marcas/1').exists() && root.child('salas/' + $pin).child('acciones/' + $rid).child('acusador/marcas/2').exists() && root.child('salas/' + $pin).child('acciones/' + $rid).child('acusador/marcas/3').exists()))",
+                ".validate": "newData.isString() && newData.val().matches(/^(A|B)$/)"
+              },
+              "marcas": {
+                "$n": {
+                  ".write": "auth != null && root.child('salas/' + $pin).child('ronda').child('roles/acusador').val() === auth.uid && root.child('salas/' + $pin).child('ronda').child('id').val() === $rid && root.child('salas/' + $pin).child('ronda').child('fase').val() === 'interrogatorio' && !data.exists() && root.child('salas/' + $pin).child('acciones/' + $rid).child('defensor/marcas/1').exists() && root.child('salas/' + $pin).child('acciones/' + $rid).child('defensor/marcas/2').exists() && root.child('salas/' + $pin).child('acciones/' + $rid).child('defensor/marcas/3').exists() && root.child('salas/' + $pin).child('meta/activa').val() === true && root.child('salas/' + $pin).child('meta/expira').val() > now",
+                  ".validate": "newData.val() === true && $n.matches(/^[123]$/)"
+                }
+              },
+              "$otro": {
+                ".validate": false
+              }
+            },
+            "defensor": {
+              "marcas": {
+                "$n": {
+                  ".write": "auth != null && root.child('salas/' + $pin).child('ronda').child('roles/defensor').val() === auth.uid && root.child('salas/' + $pin).child('ronda').child('id').val() === $rid && root.child('salas/' + $pin).child('ronda').child('fase').val() === 'interrogatorio' && !data.exists() && root.child('salas/' + $pin).child('meta/activa').val() === true && root.child('salas/' + $pin).child('meta/expira').val() > now",
+                  ".validate": "newData.val() === true && $n.matches(/^[123]$/)"
+                }
+              },
+              "$otro": {
+                ".validate": false
+              }
+            },
+            "$otro": {
+              ".validate": false
+            }
+          }
+        },
+        "secretos": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid && root.child('salas/' + $pin).child('meta/activa').val() === true && root.child('salas/' + $pin).child('meta/expira').val() > now"
+          }
+        },
+        "estadoCorte": {
+          ".read": "auth != null && root.child('salas/' + $pin).child('meta/activa').val() === true && root.child('salas/' + $pin).child('meta/expira').val() > now"
+        },
+        "fabrica": {
+          ".read": "auth != null && root.child('salas/' + $pin).child('meta/activa').val() === true && root.child('salas/' + $pin).child('meta/expira').val() > now"
+        },
+        "ronda": {
+          ".read": "auth != null && root.child('salas/' + $pin).child('meta/activa').val() === true && root.child('salas/' + $pin).child('meta/expira').val() > now"
+        },
+        "tragos": {
+          ".read": "auth != null && root.child('salas/' + $pin).child('meta/activa').val() === true && root.child('salas/' + $pin).child('meta/expira').val() > now",
+          "$uid": {
+            ".validate": "newData.isNumber()"
+          }
+        },
+        "privado": {},
+        "$otro": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}
