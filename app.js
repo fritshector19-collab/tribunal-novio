@@ -20,12 +20,13 @@
 //    Consola de Firebase → Configuración del proyecto → Tus apps → Web (</>)
 //    IMPORTANTE: databaseURL es obligatorio (Realtime Database).
 // ==========================================================================
+const pId = "tribunal-despedida";
 const firebaseConfig = {
   apiKey: "AIzaSyCZG2D-tCZaGPr0WamhRc6mTlyjyXwHwYo",
-  authDomain: "https://firebaseapp.com",
-  databaseURL: "https://firebaseio.com",
-  projectId: "tribunal-despedida",
-  storageBucket: "tribunal-despedida.firebasestorage.app",
+  authDomain: pId + ".firebaseapp.com",
+  databaseURL: "https://" + pId + "https://firebaseio.com",
+  projectId: pId,
+  storageBucket: pId + ".firebasestorage.app",
   messagingSenderId: "1061075047558",
   appId: "1:1061075047558:web:7af865e831bc3043f7ad07"
 };
